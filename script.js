@@ -192,17 +192,16 @@
 
     modalDiagram.innerHTML = "";
     data.flow.forEach((step, idx) => {
-      const box = document.createElement("span");
+      const box = document.createElement("div");
       box.className = "arch-step";
-      box.textContent = step;
+      const num = document.createElement("span");
+      num.className = "arch-step-num";
+      num.textContent = `STEP 0${idx + 1}`;
+      const label = document.createElement("span");
+      label.textContent = step;
+      box.appendChild(num);
+      box.appendChild(label);
       modalDiagram.appendChild(box);
-      if (idx < data.flow.length - 1) {
-        const arrow = document.createElement("span");
-        arrow.className = "arch-arrow";
-        arrow.setAttribute("aria-hidden", "true");
-        arrow.textContent = "→";
-        modalDiagram.appendChild(arrow);
-      }
     });
 
     modalPoints.innerHTML = "";
