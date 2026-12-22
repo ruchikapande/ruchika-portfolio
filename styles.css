@@ -116,6 +116,7 @@ body::before {
 
 .section {
   padding: 5.25rem 0;
+  scroll-margin-top: 88px;
 }
 
 .section-head {
@@ -904,6 +905,44 @@ h2 {
   background: linear-gradient(135deg, rgba(6, 95, 70, 0.18), rgba(15, 23, 42, 0.3));
 }
 
+/* Theme-adaptive SVG diagram palette */
+.svg-box-cyan { fill: rgba(34, 211, 238, 0.12); stroke: rgba(34, 211, 238, 0.55); }
+.svg-box-indigo { fill: rgba(129, 140, 248, 0.16); stroke: rgba(129, 140, 248, 0.65); }
+.svg-box-emerald { fill: rgba(52, 211, 153, 0.12); stroke: rgba(52, 211, 153, 0.55); }
+.svg-label-cyan { fill: #67e8f9; }
+.svg-label-indigo { fill: #a5b4fc; }
+.svg-label-emerald { fill: #6ee7b7; }
+.svg-sub { fill: #cbd5e1; }
+.svg-sub-strong { fill: #e2e8f0; }
+.svg-muted { fill: #94a3b8; }
+.svg-arrow-cyan { stroke: #22d3ee; }
+.svg-head-cyan { fill: #22d3ee; }
+.svg-arrow-indigo { stroke: #818cf8; }
+.svg-head-indigo { fill: #818cf8; }
+
+[data-theme="light"] .visual-rag {
+  background: linear-gradient(135deg, #ecfeff, #eef2ff);
+}
+[data-theme="light"] .visual-cv {
+  background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+}
+[data-theme="light"] .visual-mobile {
+  background: linear-gradient(135deg, #ecfdf5, #e2e8f0);
+}
+[data-theme="light"] .svg-box-cyan { fill: #ffffff; stroke: #0891b2; stroke-width: 1.3; }
+[data-theme="light"] .svg-box-indigo { fill: #ffffff; stroke: #4f46e5; stroke-width: 1.3; }
+[data-theme="light"] .svg-box-emerald { fill: #ffffff; stroke: #059669; stroke-width: 1.3; }
+[data-theme="light"] .svg-label-cyan { fill: #0e7490; }
+[data-theme="light"] .svg-label-indigo { fill: #4338ca; }
+[data-theme="light"] .svg-label-emerald { fill: #047857; }
+[data-theme="light"] .svg-sub { fill: #334155; }
+[data-theme="light"] .svg-sub-strong { fill: #0f172a; }
+[data-theme="light"] .svg-muted { fill: #475569; }
+[data-theme="light"] .svg-arrow-cyan { stroke: #0891b2; }
+[data-theme="light"] .svg-head-cyan { fill: #0891b2; }
+[data-theme="light"] .svg-arrow-indigo { stroke: #4f46e5; }
+[data-theme="light"] .svg-head-indigo { fill: #4f46e5; }
+
 .project-body {
   padding: 1.5rem;
   display: flex;
@@ -1240,12 +1279,18 @@ h2 {
 }
 
 .modal-dialog {
-  width: min(720px, 100%);
+  width: min(780px, 100%);
   max-height: 90vh;
   overflow-y: auto;
-  padding: 2rem;
+  padding: 2rem 2.2rem;
   position: relative;
   background: var(--bg-solid);
+}
+
+.modal-dialog h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+  padding-right: 2.5rem;
+  text-wrap: balance;
 }
 
 .modal-close {
@@ -1273,11 +1318,9 @@ h2 {
 }
 
 .modal-diagram {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
   padding: 1.15rem;
   border-radius: 14px;
   background: var(--bg-soft);
@@ -1286,7 +1329,11 @@ h2 {
 }
 
 .arch-step {
-  padding: 0.5rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.65rem 0.85rem;
   border-radius: 10px;
   background: var(--bg-solid);
   border: 1px solid var(--border-strong);
@@ -1294,12 +1341,19 @@ h2 {
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--text);
-  text-align: center;
+  text-align: left;
 }
 
-.arch-arrow {
+.arch-step-num {
+  font-size: 0.66rem;
   color: var(--accent);
-  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 600px) {
+  .modal-diagram {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .modal-sub {
